@@ -446,6 +446,14 @@ function! MesonTest(arguments)
     endtry
 endfunction
 
+" meson install wrapper
+function! MesonInstall(arguments)
+
+  let buf = term_start(MesonCommand() . ' install -C ' . MesonBuildDir(MesonProjectDir()) . ' ' . a:arguments, {'term_name': 'meson install'})
+  call term_sendkeys(buf, "y\n")
+
+endfunction
+
 " auto-complete meson test arguments
 function! s:MesonTestCompleteImpl(ArgLead, CmdLine, CursorPos, type)
     let result = []
@@ -499,3 +507,4 @@ command! -nargs=* -complete=customlist,MesonTestComplete MesonTest
     \ call MesonTest('<args>')
 command! -nargs=* -complete=customlist,MesonBenchmarkComplete MesonBenchmark
     \ call MesonBenchmark('<args>')
+command! -nargs=* MesonInstall call MesonInstall('<args>')

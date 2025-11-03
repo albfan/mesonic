@@ -58,6 +58,7 @@ Meson tests, benchmarks and run targets can be executed via the following comman
 :MesonTest sha1                " run meson test sha1
 :MesonTest                     " run all tests
 :MesonTest --suite sha         " run all tests from suite sha
+:MesonInstall                  " run install
 :MesonBenchmark                " run all benchmarks
 :MesonBenchmark sha1           " run sha1 benchmark
 ```
